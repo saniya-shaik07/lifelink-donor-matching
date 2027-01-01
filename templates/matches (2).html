@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Matches for {{ donor.name }}</h2>
+<p>{{ donor.organ }}, blood group {{ donor.blood }}, {{ donor.city }}</p>
+{% for m in matches %}
+<section>
+  <p><b>{{ loop.index }}. {{ m.person.name }}</b> ({{ m.person.blood }}, {{ m.person.city }})</p>
+  <p>Score: {{ m.score }} / 100</p>
+  <p>Raised by: {{ m.reason }}</p>
+</section>
+{% else %}<p>No compatible recipients.</p>{% endfor %}
+<p class="note">Model trained on synthetic data. Not a medical decision.</p>
+<a href="{{ url_for('dashboard') }}">Back to dashboard</a>
+{% endblock %}
